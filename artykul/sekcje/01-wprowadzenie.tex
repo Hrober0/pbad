@@ -1,0 +1,57 @@
+\section{Wprowadzenie}
+\label{sec:wprowadzenie}
+
+Duże modele językowe (LLM) pozwalają pytać bazę danych zwykłym językiem, bez znajomości SQL. Użytkownik pisze np. \enquote{Wymień apteki w pobliżu Dworca Centralnego}, model zamienia pytanie na zapytanie SQL, a baza zwraca wynik. W bazie przestrzennej, takiej jak PostgreSQL z PostGIS~\parencite{postgis}, zapytanie korzysta dodatkowo z funkcji przestrzennych, np. do liczenia odległości. Obliczenia wykonuje baza, a model jedynie tłumaczy pytanie (rys.~\ref{fig:schemat}).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm,
+  box/.style={draw, rounded corners, align=center, minimum height=1cm, inner sep=4pt, font=\small},
+  arr/.style={-{Stealth}, thick}]
+  \node[box] (q) {pytanie\\w języku\\naturalnym};
+  \node[box, right=of q] (m) {model\\językowy};
+  \node[box, above=0.4cm of m, dashed] (k) {kontekst\\o bazie (K0--K3)};
+  \node[box, right=of m] (s) {zapytanie\\SQL};
+  \node[box, right=of s] (b) {PostgreSQL\\+ PostGIS};
+  \node[box, right=of b] (w) {wynik};
+  \draw[arr] (q) -- (m);
+  \draw[arr] (k) -- (m);
+  \draw[arr] (m) -- (s);
+  \draw[arr] (s) -- (b);
+  \draw[arr] (b) -- (w);
+\end{tikzpicture}
+\caption{Badany przepływ: model dostaje pytanie i opis bazy, pisze zapytanie SQL, a obliczenia wykonuje baza.}
+\label{fig:schemat}
+\end{figure}
+
+Takie podejście ma dwa słabe punkty. Po pierwsze, model nie zna naszych danych. Zapytanie zwykle się wykonuje, ale wynik może być zły, np. gdy model szuka obiektu pod inną nazwą niż w bazie albo liczy ten sam obiekt kilka razy. Po drugie, ludzie pytają niedokładnie. Określenia \enquote{w pobliżu} czy \enquote{w centrum} nie mają jednej wartości, a zapytanie SQL musi ją mieć.
+
+\subsection{Text-to-SQL i kontekst w prompcie}
+
+Zamiana pytań na SQL (text-to-SQL) przeszła drogę od reguł, przez sieci neuronowe, do modeli językowych~\parencite{shi2025survey}. \textcite{shi2025survey} pokazują, że sposób opisania bazy w prompcie wpływa na wynik, a najczęstszym błędem jest zły wybór tabel i kolumn (29--49\% błędów). \textcite{gao2024dailsql} zalecają opisywać bazę poleceniami \texttt{CREATE TABLE}, czyli tym samym kodem SQL, którym tworzy się tabele: z nazwami kolumn, ich typami i powiązaniami między tabelami. Pięć przykładów pytanie--SQL podniosło u nich trafność GPT-4 z 72,3\% do 82,4\%. Obie prace dotyczą jednak zwykłych baz i nie porównują w jednym badaniu opisu struktury bazy, opisu danych oraz wskazówek i przykładów.
+
+W bazie przestrzennej model musi też dobrać funkcje i relacje przestrzenne. NALSpatial~\parencite{liu2023nalspatial} dzieli pytania przestrzenne na zakresowe, najbliższych sąsiadów, złączenia i agregacje. \textcite{jiang2024chatgpt} sprawdzili GPT-4 na danych Nowego Jorku w PostGIS: trafność była wysoka, ale dla złączeń przestrzennych spadła do 73\%. \textcite{wang2025gpt} dodali do promptu opis funkcji przestrzennych bazy, co podniosło trafność GPT-4 z 50\% do 85\%.
+
+Nowsze systemy próbują poprawić trafność bardziej złożoną budową. Dobierają opis bazy do konkretnego pytania~\parencite{yu2025monkuu} albo dzielą pracę między agentów, którzy planują, piszą i sprawdzają zapytanie~\parencite{kazazi2026questions}. Ocena takich systemów nie jest prosta: autorzy GeoSQL-Eval~\parencite{hou2026geosqleval} podkreślają, że poprawna składnia nie gwarantuje poprawnego wyniku.
+
+Osobną kwestią jest to, kto wykonuje obliczenia przestrzenne. Model, który sam ma ocenić relację między geometriami, np. czy obiekt leży wewnątrz obszaru, często się myli. \textcite{ji2025foundation} pokazali, że modele robią to poprawnie tylko w ok. 60--66\% przypadków. Dlatego zalecają, aby model jedynie tłumaczył pytanie, a obliczenia wykonywała baza. Z tego podejścia korzystamy: model pisze zapytanie, a odległości i relacje liczy PostGIS. Dzięki temu błędy w naszym badaniu nie wynikają z rachunków, tylko z tego, jak model rozumie pytanie i dane.
+
+\subsection{Niejasne pytania}
+
+Niejasne pytania to znany problem text-to-SQL. \textcite{bhaskar2023ambiqt} przygotowali zbiór AmbiQT, w którym każde pytanie ma dwie poprawne interpretacje, np. przez podobne nazwy kolumn. Badane modele zwykle podawały tylko jedną z nich, a kolejne próby różniły się zapisem zapytania, a nie jego znaczeniem. Podobnie w zbiorze AMBROSIA~\parencite{saparina2024ambrosia} nawet najlepsze modele rzadko zauważały, że pytanie jest niejasne, i wyraźnie wolały jedną interpretację. Najbliżej naszego tematu jest PRACTIQ~\parencite{dong2025practiq}. Jedna z jego kategorii to niejasne kryteria, takie jak \enquote{niepełnoletni}, dla których trzeba przyjąć konkretny próg. Autorzy zauważają też, że nie zawsze warto dopytywać użytkownika i czasem lepiej podać zapytanie z jawnym założeniem. Wszystkie te prace dotyczą jednak zwykłych baz, a nie określeń przestrzennych.
+
+Określenia przestrzenne, takie jak \enquote{w pobliżu} czy \enquote{w centrum}, badano wcześniej u ludzi. \textcite{fisher1991near} pytali studentów, co znaczy \enquote{blisko} na terenie kampusu, i wyróżnili trzy grupy osób, które rozumiały to słowo różnie. \textcite{worboys2001nearness} pokazał, że granica \enquote{w pobliżu} jest rozmyta, a jej zasięg zależy od miejsca odniesienia: z miejsca na skraju kampusu ta sama odległość była \enquote{bliżej} niż z miejsca w centrum. \textcite{carlson2005near} wykazali, że odległość, którą ludzie przypisują do \enquote{w pobliżu}, rośnie z wielkością opisywanych obiektów. \textcite{aflaki2022trafalgar} przeanalizowali opisy miejsc w Londynie i podają, że próg dla \enquote{near} przekracza zwykle 1100~m, ale wyraźnie zależy od obiektu odniesienia. Z kolei \textcite{montello2003downtown} prosili przechodniów w Santa Barbara, aby zaznaczyli na mapie \enquote{centrum} miasta. Obszar, co do którego badani byli pewni, miał średnio tylko 600--800~m szerokości, nie pokrywał się z granicami administracyjnymi i nie był symetryczny wokół środka. Wspólny wniosek z tych prac jest taki, że niejasne określenie przestrzenne nie ma jednej wartości, tylko zależy od miejsca, obiektu i osoby.
+
+Nie wiadomo, czy modele językowe uwzględniają te zależności. \textcite{bhandari2023geospatially} sprawdzili na modelu LLaMA-13B, czy słowo \enquote{near} sprawia, że model podaje bliżej położone miasta. Tak było dla \enquote{near} i \enquote{close to}, ale nie dla \enquote{far from}, a badanie objęło tylko jedną skalę i tylko język angielski. \textcite{osullivan2024metric} podają, że modele nie potrafią dopasować znaczenia \enquote{near} i \enquote{far} do skali wskazanej przez punkty odniesienia. Nie znaleźliśmy pracy, która sprawdza, jaką wartość model przyjmuje dla niejasnego określenia przestrzennego, gdy pisze zapytanie SQL, i czy ta wartość zmienia się z kontekstem pytania.
+
+\subsection{Cel pracy}
+
+Wiadomo, że kontekst w prompcie pomaga, ale nie wiadomo, który jego rodzaj pomaga najbardziej przy zapytaniach przestrzennych. Większość badań dotyczy przy tym GPT-4~\parencite{shi2025survey}. W tej pracy badamy nowszy model, Claude Sonnet 5.5, na danych OpenStreetMap dla Mazowsza. Badanie ma dwie części:
+
+\begin{description}
+  \item[Część 1 (H1):] Opis zawartości danych poprawia trafność przestrzennych zapytań SQL bardziej niż opis struktury bazy oraz wskazówki i przykłady.
+  \item[Część 2 (PB2):] Jak można wpłynąć na interpretację niejasnego określenia geograficznego przez LLM?
+\end{description}
+
+Rozdział~\ref{sec:metoda} opisuje metodę, rozdział~\ref{sec:wyniki} wyniki, rozdział~\ref{sec:dyskusja} ich omówienie, a rozdział~\ref{sec:wnioski} wnioski.

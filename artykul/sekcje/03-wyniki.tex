@@ -1,0 +1,58 @@
+\section{Wyniki}
+\label{sec:wyniki}
+
+\subsection{Część 1: poziomy kontekstu}
+
+Wszystkie 240 zapytań wykonały się bez błędu, więc różnice między poziomami widać dopiero w trafności (tab.~\ref{tab:h1-trafnosc}). Opis struktury obniżył trafność o 6,7~pp, opis danych podniósł ją o 16,7~pp, a wskazówki i przykłady o kolejne 11,7~pp. Przedziały ufności sąsiednich poziomów się jednak nakładają.
+
+Ten wniosek zależy od sposobu oceny. Część pytań ma dwie poprawne odpowiedzi, zależnie od tego, jak się je rozumie. Na przykład odległość Pałac Kultury--Stadion Narodowy wynosi 2502~m, gdy mierzymy ją między obrysami budynków, i ok. 2860~m, gdy mierzymy ją między ich środkami. Dla takich pytań oprócz głównego zapytania wzorcowego napisaliśmy drugie zapytanie wzorcowe, zgodne z drugim sposobem rozumienia. To drugie zapytanie nazywamy \emph{wariantem dopuszczalnym} (rozdz.~\ref{sec:metoda}). Odpowiedź modelu zgodną z wariantem dopuszczalnym liczyliśmy jako poprawną.
+
+Ostatnia kolumna tabeli~\ref{tab:h1-trafnosc} pokazuje trafność, gdy uznajemy tylko główne zapytanie wzorcowe. Główne wzorce mierzą odległość od obrysu i pomijają obiekty bez nazwy. Te zasady model dostaje dopiero na poziomie K3, we wskazówkach. Na poziomach K0--K2 model często liczył inaczej, np. od środka obiektu, więc 26 jego odpowiedzi zgadzało się tylko z wariantem dopuszczalnym. Na K3 wszystkie poprawne odpowiedzi zgadzały się z głównym wzorcem. Gdy uznajemy tylko główny wzorzec, największy jest przyrost K2$\to$K3 (+25,0~pp), a nie K1$\to$K2 (+18,3~pp), więc H1 się nie potwierdza.
+
+\begin{table}[htb]
+\centering
+\caption{Trafność na poziomach kontekstu (60 prób na poziom): z wariantami dopuszczalnymi (główny wynik) i tylko względem głównego wzorca.}
+\label{tab:h1-trafnosc}
+\begin{tabular}{l r r r r}
+\toprule
+Poziom & Tokeny promptu & Trafność & 95\% CI & Tylko główny wzorzec \\
+\midrule
+K0 & \num{1500} & 58\% & 46--70\% & 43\% \\
+K1 & \num{2828} & 52\% & 39--64\% & 37\% \\
+K2 & \num{9524} & 68\% & 56--79\% & 55\% \\
+K3 & \num{12160} & 80\% & 68--88\% & 80\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Najczęstsze błędy pokazuje tabela~\ref{tab:h1-bledy}. Na K2 zniknęły dwa błędy, które K2 opisuje wprost: liczenie granicy Warszawy trzy razy (1500 supermarketów zamiast 500) oraz filtr \sql{IS NOT NULL}, który nie odrzuca pustych nazw. Najbardziej poprawiły się złączenia przestrzenne: 2, 0, 5 i 11 poprawnych na 12.
+
+Na K2 pojawił się za to nowy błąd: model nie znajdował obiektu odniesienia. Zgadywał nazwę i dodawał warunek na rodzaj obiektu, przez co oba warunki się wykluczały. Na przykład szukał stadionu o nazwie \enquote{Stadion Narodowy}, a w bazie ten obiekt nazywa się \enquote{PGE Narodowy}.
+
+\begin{table}[htb]
+\centering
+\caption{Liczba zapytań z danym błędem (na 60 prób na poziom).}
+\label{tab:h1-bledy}
+\begin{tabularx}{\textwidth}{X r r r r}
+\toprule
+Błąd & K0 & K1 & K2 & K3 \\
+\midrule
+granica Warszawy bez warunku na poziom administracyjny (wynik $\times$3) & 21 & 19 & 0 & 0 \\
+filtr \sql{name IS NOT NULL} zamiast \sql{name <> ''} & 9 & 10 & 2 & 0 \\
+nieznaleziony obiekt odniesienia (pusty wynik) & 0 & 0 & 8 & 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Jedynie pomiary (kategoria M) pogorszyły się na K3: 7, 8, 8 i 5 poprawnych na 12. Wskazówka \enquote{dopasowuj nazwy po fragmencie} sprawiła, że model doliczał do Wisły starorzecze \enquote{Stara Wisła}. Dwóch spodziewanych błędów prawie nie było: model rzutował na \sql{geography}, aby liczyć w metrach, w 83--88\% zapytań już na K0, i ani razu nie wpisał współrzędnych z pamięci. Zapytania były przy tym mało powtarzalne: tylko 4 z 80 par pytanie--poziom dały ten sam SQL we wszystkich trzech próbach.
+
+\subsection{Część 2: niejasne określenia}
+
+\begin{todo}
+Przedstawić wyniki eksperymentu 2 (bez analizy). Z zarysu (zin6):
+\begin{itemize}
+  \item pytanie badawcze: średnia przyjęta wartość dla niejasnych określeń w zależności od kontekstu,
+  \item pytanie badawcze: rozrzut wartości między powtórzeniami.
+\end{itemize}
+Proponowany rysunek z zarysu: wykres przyjętych wartości dla niejasnych określeń w zależności od kontekstu.
+\end{todo}

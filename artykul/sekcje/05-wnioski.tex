@@ -1,0 +1,16 @@
+\section{Wnioski}
+\label{sec:wnioski}
+
+Sprawdziliśmy, jaki kontekst o bazie pomaga modelowi pisać poprawne przestrzenne zapytania SQL. Sam schemat nie wystarcza: opis struktury bazy nie poprawił trafności, największy przyrost dał opis zawartości danych, a wskazówki i przykłady podniosły trafność do 80\%. Wszystkie zapytania się wykonały, więc błędy są dla użytkownika niewidoczne. W praktyce warto opisać modelowi, co jest w danych, oceniać zapytania po wyniku i sprawdzać każdą wskazówkę na wielu pytaniach, bo może pomóc jednym, a zaszkodzić innym.
+
+\begin{todo}
+Wnioski PB2. Z zarysu (zin6): \enquote{czy przy niejasnych pytaniach model zachowuje się przewidywalnie}.
+\end{todo}
+
+\paragraph{Ograniczenia.} Zbadaliśmy jeden model na danych z jednego regionu. Część 1 obejmowała tylko 20 pytań po 3 próby, więc przedziały ufności są szerokie, a warianty dopuszczalne dla kilku pytań ustaliliśmy po obejrzeniu wyników.
+
+\paragraph{Dalsze badania.} Warto sprawdzić inne modele oraz wariant, w którym model może wykonać zapytanie na bazie przed podaniem odpowiedzi.
+
+\begin{todo}
+Dalsze badania PB2. Z zarysu (zin6): \enquote{ankieta, jak ludzie rozumieją niejasne określenia}.
+\end{todo}

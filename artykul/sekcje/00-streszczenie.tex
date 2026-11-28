@@ -1,0 +1,13 @@
+\begin{abstract}
+Modele językowe pozwalają przekształcać język naturalny na zapytania SQL. Wygenerowane zapytanie może się wykonać, ale mimo to otrzymany wynik nie musi być poprawny. Zbadaliśmy model Claude Sonnet 5.5 na danych OpenStreetMap dla Warszawy. Badanie miało dwie części.
+
+\medskip
+\noindent\textbf{Część 1: kontekst o bazie.} Sprawdziliśmy, jakie informacje o bazie pomagają modelowi pisać poprawne zapytania przestrzenne. Model odpowiadał na 20 pytań. Dostawał cztery poziomy kontekstu: od samych nazw tabel do opisu danych ze wskazówkami i przykładami. Opis struktury bazy nie poprawił trafności (58\% $\to$ 52\%). Opis zawartości danych dał największy przyrost (do 68\%). Wskazówki i przykłady podniosły trafność do 80\%. Wszystkie zapytania się wykonały, więc wszystkie błędy wynikały z niezrozumienia pytania przez model.
+Opis danych usunął konkretne problemy wynikające z niezrozumienia danych. Jednocześnie model pisał ściślejsze warunki i częściej nie znajdował obiektu, który ma w bazie inną nazwę.
+
+\medskip
+\noindent\textbf{Część 2: niejasne określenia.} Sprawdziliśmy, jak model rozumie niejasne określenia, np. \enquote{w pobliżu} albo \enquote{w centrum}. Zmienialiśmy kontekst pytania: sposób poruszania się, miejsce i rodzaj szukanego obiektu. Z zapytania SQL odczytywaliśmy wartość, którą przyjął model.
+
+\medskip
+\noindent\textbf{Słowa kluczowe:} LLM, text-to-SQL, PostGIS, dane przestrzenne, kontekst, niejasne pytania.
+\end{abstract}

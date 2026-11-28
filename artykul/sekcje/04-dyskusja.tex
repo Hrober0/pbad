@@ -1,0 +1,18 @@
+\section{Dyskusja}
+\label{sec:dyskusja}
+
+% Porównanie wyników ze źródłami (z miejscami w źródłach): zrodla.md, część 3.
+
+\paragraph{Struktura bazy nie pomaga.} Model radził sobie dobrze już przy samych nazwach tabel, bo zna konwencje danych Geofabrik i funkcje PostGIS. Podobnie GPT-4 u Jianga i Yanga sam przyjmował metry, choć schemat o nich nie mówił~\parencite{jiang2024chatgpt}, a \textcite{gao2024dailsql} zauważają, że silny model mało zależy od formy opisu bazy. U Wanga i in. opis funkcji dał duży zysk~\parencite{wang2025gpt}, ale dotyczył bazy SpatiaLite, której funkcje model zna gorzej niż funkcje PostGIS.
+
+\paragraph{Opis danych usuwa błędy, które opisuje.} Po dodaniu opisu danych zniknęły błędy wynikające z cech danych OSM, a nie z nieznajomości SQL. Opis danych ma jednak koszt: model pisał ściślejsze warunki i przez to częściej nie znajdował obiektu zapisanego w bazie pod inną nazwą. Ten sam problem opisują \textcite{kazazi2026questions}: u nich zbyt ścisły warunek na nazwę także dawał pusty wynik. Wynik jest zgodny z H1, ale słaby: przedziały ufności się nakładają, a bez wariantów dopuszczalnych największy byłby przyrost K2$\to$K3.
+
+\paragraph{Wskazówki pomagają nierówno.} Wskazówki i przykłady podniosły trafność o 11,7~pp, czyli podobnie jak pięć przykładów w pracy \textcite{gao2024dailsql} (+10~pp). Ta sama wskazówka może jednak pomóc jednym pytaniom i zaszkodzić innym, jak dopasowanie nazwy po fragmencie w pytaniu o Wisłę. Podobne mieszane efekty dodatkowego kontekstu opisują \textcite{gao2024dailsql} oraz \textcite{wang2025gpt}.
+
+\paragraph{Zapytanie działa, ale wynik jest zły.} Wszystkie zapytania się wykonały, a mimo to na K3 co piąte, a na K0 i K1 ponad 40\% dawało zły wynik. Użytkownik nie zauważy takiego błędu, bo np. 1500 supermarketów wygląda wiarygodnie. Dlatego zapytania trzeba oceniać po wyniku, a nie po tym, czy się wykonują~\parencite{hou2026geosqleval}.
+
+\begin{todo}
+Dyskusja PB2. Z zarysu (zin6): \enquote{czy model dopasowuje niejasne określenia do kontekstu, czy przyjmuje stałe wartości, i na ile jego odpowiedzi są powtarzalne}. Porównanie z literaturą: \texttt{artykul/zrodla.md}, część 3.
+\end{todo}
+
+\paragraph{Co nowego.} W odróżnieniu od wcześniejszych prac osobno zmierzyliśmy wpływ każdej części kontekstu na zapytania przestrzenne i zbadaliśmy nowszy model niż GPT-4.

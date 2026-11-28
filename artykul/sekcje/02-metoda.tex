@@ -1,0 +1,54 @@
+\section{Metoda}
+\label{sec:metoda}
+
+\subsection{Dane, baza i model}
+
+Użyliśmy danych OpenStreetMap~\parencite{osm} dla województwa mazowieckiego w formacie Geofabrik~\parencite{geofabrik} (zrzut z 20.11.2026). Dane mają 20 tabel, m.in. z obiektami, drogami, rzekami, budynkami i granicami. Rodzaj obiektu zapisany jest w kolumnie \sql{fclass}, a współrzędne w stopniach (SRID~4326). Dane załadowaliśmy do PostgreSQL z PostGIS~3.6, a zapytania modelu wykonywaliśmy kontem tylko do odczytu.
+
+Dane mają cechy, które łatwo przeoczyć:
+\begin{itemize}
+  \item ten sam rodzaj obiektu bywa w tabeli punktów i w tabeli poligonów,
+  \item brak nazwy to pusty napis, a nie \sql{NULL},
+  \item nazwa w bazie bywa inna niż potoczna, np. Dworzec Centralny to \enquote{Warszawa Centralna},
+  \item granica Warszawy występuje w bazie trzy razy.
+\end{itemize}
+
+Użyliśmy modelu \texttt{claude-sonnet-5-5} przez Claude API~\parencite{claudeapi} z parametrem \texttt{effort} ustawionym na \texttt{medium}. Każda próba była jednym wywołaniem bez historii rozmowy i bez poprawiania zapytania. Model nie miał dostępu do bazy, widział tylko jej opis. Prompt składał się ze stałej instrukcji (\enquote{Wygeneruj jedno zapytanie SELECT odpowiadające na pytanie użytkownika}), kontekstu o bazie i pytania. Model odpowiadał w formacie JSON z dwoma polami. Pole \sql{sql} zawierało zapytanie. Pole \sql{uwagi} było miejscem na krótki komentarz modelu do zapytania, np. jakie założenie przyjął albo czego nie znalazł w opisie bazy. Opis tego pola był neutralny (\enquote{Uwagi do zapytania. Może pozostać pustym ciągiem.}), aby nie zachęcać modelu do komentowania. W części~1 oceniamy tylko pole \sql{sql}.
+
+\subsection{Część 1 (H1): poziomy kontekstu}
+
+Przygotowaliśmy cztery poziomy kontekstu, z których każdy zawiera poprzedni (tab.~\ref{tab:poziomy}).
+
+\begin{table}[htb]
+\centering
+\caption{Poziomy kontekstu. Tokeny to długość całego promptu.}
+\label{tab:poziomy}
+\begin{tabularx}{\textwidth}{l X r}
+\toprule
+Poziom & Co zawiera & Tokeny \\
+\midrule
+K0 & nazwy 20 tabel i ich kolumn & \num{1500} \\
+K1 & + struktura bazy: polecenia \texttt{CREATE TABLE} (kod SQL tworzący tabele) z typami kolumn, typem geometrii i SRID & \num{2828} \\
+K2 & + opis zawartości danych: znaczenie tabel i kolumn, wartości \sql{fclass}, fakty o danych & \num{9524} \\
+K3 & + wskazówki do pisania zapytań i 5 przykładów pytanie--SQL & \num{12160} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Przygotowaliśmy 20 pytań, po 4 z pięciu kategorii: zakresowe (Z), najbliższych sąsiadów (N), złączenia przestrzenne (J), agregacje (A)~\parencite{liu2023nalspatial} i pomiary (M). Pytania były napisane zwykłym językiem, np. \enquote{Ile supermarketów jest w Warszawie?}. Każde pytanie zadaliśmy na każdym poziomie 3 razy, co dało 240 zapytań.
+
+\newpage
+Dla każdego pytania napisaliśmy zapytanie wzorcowe. Zapytanie modelu uznawaliśmy za poprawne, gdy dawało ten sam wynik co wzorzec. Porównywaliśmy tylko kolumny kluczowe, kolejność wierszy braliśmy pod uwagę tylko w pytaniach o najbliższe obiekty, a liczby mogły się różnić o 1\%. Niektóre pytania można poprawnie zrozumieć na dwa sposoby, a żaden poziom kontekstu nie mówi modelowi, który wybrać. Dla takich pytań oprócz wzorca przygotowaliśmy \emph{warianty dopuszczalne}, czyli dodatkowe zapytania wzorcowe. Odpowiedź modelu uznawaliśmy za poprawną, gdy zgadzała się z wzorcem albo z którymkolwiek wariantem. Warianty obejmują trzy przypadki:
+\begin{itemize}
+  \item odległość od obiektu odniesienia liczona od jego obrysu albo od jego środka, np. Pałac Kultury--Stadion Narodowy to 2502~m między obrysami i ok. 2860~m między środkami,
+  \item inna geometria tego samego obiektu, np. Dworzec Centralny jako punkt stacji albo jako poligon budynku,
+  \item w dwóch pytaniach o najbliższe obiekty: wynik z obiektem bez nazwy albo bez niego, np. najbliższy urząd pocztowy od dworca nie ma nazwy (49~m), a najbliższy z nazwą to \enquote{Poczta Polska} (267~m).
+\end{itemize}
+
+Trafność to odsetek poprawnych zapytań na danym poziomie. Wpływ każdej części kontekstu mierzyliśmy przyrostem trafności: struktury bazy jako K0$\to$K1, opisu danych jako K1$\to$K2, a wskazówek i przykładów jako K2$\to$K3. H1 uznajemy za potwierdzoną, jeśli przyrost K1$\to$K2 jest największy.
+
+\subsection{Część 2 (PB2): niejasne określenia}
+
+\begin{todo}
+Opisać metodę eksperymentu 2. Z zarysu (zin6): \enquote{37 wariantów pytań z niejasnymi określeniami (\enquote{w pobliżu}, \enquote{w 15 minut}, \enquote{w centrum}, \enquote{duże/małe}), każdy 5 razy (stały kontekst K2). W pytaniu zmieniamy sposób poruszania się (pieszo, rowerem, samochodem), miejsce (centrum Warszawy, peryferie, małe miasto), rodzaj szukanego obiektu (apteka, szpital) i wielkość punktu odniesienia (kiosk, lotnisko). Porównujemy średnią wartość, którą model przyjmuje w każdym wariancie.}
+\end{todo}
