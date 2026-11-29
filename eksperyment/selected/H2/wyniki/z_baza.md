@@ -82,5 +82,5 @@ Plik generuje `python run_h2.py zbaza-raport`. Model, effort i kontekst K2 jak w
 | 29b | 5 | 1 000 ×10 | 1 000 ×4, 700 ×1 | 1.0 | 1 000 ×4, 700 ×1 | 3.0 | 42 649 / 875 |
 | 40 | 5 | pusty ×10 | – | – | 363.9 ×4, 423.5 ×1 | 3.4 | 51 473 / 1 086 |
 
-Razem 375 prób, tokeny wejściowe 17 465 908 (w tym z cache 15 583 845), wyjściowe 360 160. Próby, które doszły do limitu 8 odpowiedzi: 0.
+Razem 375 prób, tokeny wejściowe 17 465 908 (w tym z cache 15 583 845), wyjściowe 360 160. Próby, które wykorzystały wszystkie 8 odpowiedzi (w ostatniej narzędzie jest wyłączone): 12.
 

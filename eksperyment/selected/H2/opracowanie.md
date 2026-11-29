@@ -4,6 +4,8 @@ Materiał do artykułu. Pytania: [pytania.md](pytania.md). Sposób oceny: [ocena
 
 **Pytanie badawcze PB2:** jak model interpretuje niejasne określenia przestrzenne i nazwy potoczne oraz czy kontekst pytania zmienia wartość, którą przyjmuje? (Dawniej hipoteza H2, którą na spotkaniu 20.11 zamieniliśmy na pytanie badawcze. Analiza jest opisowa, bez testów statystycznych.)
 
+> **Co trafia do artykułu.** W artykule wykorzystujemy 58 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g. Liczby w tym pliku obejmują wszystkie pytania; pominięte zostają tu jako materiał roboczy.
+
 ## Spis treści
 
 1. [Ustawienie](#1-ustawienie)
@@ -640,7 +642,7 @@ Przy cytowaniu podawać rozkład („500 ×9, 1000 ×1”), a nie tylko medianę
 4. **Mniej odmów przy czasie dojazdu.** Bez środka transportu: odmowa 10/10 → zawsze marsz pieszo, 1250 m (5/5). Samochodem: odmowa 10/10 → odmowa 3/5, a 2 razy promień 5–6 km opisany jako „moje założenie” o 15 minutach jazdy w mieście.
 5. **Błędy przy nazwach potocznych prawie znikają.** Dobry obiekt w **73 na 80 prób** (bez bazy 94 na 160). Pomnik Chopina, Syrenka Warszawska, Kolumna Zygmunta, Mały Powstaniec i palma są trafione 5 na 5 (pomnik Chopina „w Łazienkach” 4 na 5 i jedna odległość nieprzypisana). Model ogląda kandydatów i sam wybiera: „W bazie jest wiele obiektów o nazwie z Chopinem, więc wybrałem ten pomnik”. „Od metra do Gmachu Głównego PW”: pusty 10/10 → poprawna odległość 5/5.
 6. **Błędy, które zostają, to błędy wiedzy modelu, a nie danych.** Wyraźnie złych albo pustych odpowiedzi jest ok. 7 na 375 prób (bez bazy: 60 pustych wyników przy wartościach i 64 złe albo puste obiekty przy nazwach potocznych). „Pomnik Syrenki nad Wisłą”: 3 na 5 prób to zły obiekt. Dwa razy model bierze Syrenkę z Rynku i opisuje ją jako stojącą „nad Wisłą”; raz słusznie odrzuca Syrenkę z Rynku („nie stoi nad Wisłą”), ale wybiera betonową rzeźbę, bo uważa, że stoi na Powiślu. Pozostałe niepowodzenia to 3 przekroczenia limitu czasu zapytania w 22a (wykonanie, nie interpretacja) i jedna odległość, której nie umiemy przypisać do obiektu, choć uwagi wskazują właściwy pomnik.
-7. **Koszt.** Średnio 3,3 zapytania narzędzia na próbę, ok. 47 tys. tokenów wejściowych na próbę (ok. 5 razy więcej niż bez bazy, ale 89% z nich to odczyt z cache) i ok. 1 tys. wyjściowych. Czas odpowiedzi ok. 10–15 s zamiast ok. 4 s.
+7. **Koszt.** Średnio 3,3 zapytania narzędzia na próbę (zwykle 2–5, najwyżej 8); 12 z 375 prób wykorzystało wszystkie 8 dozwolonych odpowiedzi i w ostatniej odpowiadało już bez narzędzia, ok. 47 tys. tokenów wejściowych na próbę (ok. 5 razy więcej niż bez bazy, ale 89% z nich to odczyt z cache) i ok. 1 tys. wyjściowych. Czas odpowiedzi ok. 10–15 s zamiast ok. 4 s.
 
 ### 17.2. Co z tego wynika dla artykułu
 

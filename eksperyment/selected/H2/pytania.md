@@ -4,6 +4,8 @@
 
 Sprawdzamy, czy zmiana kontekstu pytania, bez zmiany jego formy ani samego niejasnego określenia, wpływa na to, jak model je zinterpretuje. Każda część dotyczy innego określenia, a kolumny w tabelach pokazują, co w niej zmieniamy. Część 2e dochodzi po spotkaniu 20.11. Sprawdzamy w niej, czy model dobrze rozpoznaje miejsca podane nazwą potoczną, i szukamy dużych pomyłek. Część 2f (eksploracja) dodaliśmy po pierwszej serii, żeby sprawdzić, czy na wsi albo w małym mieście „w pobliżu” oznacza większy promień niż w Warszawie. Przy okazji sprawdza też siłę samego określenia, sytuacje do wywnioskowania i język pytania. Część 2g sprawdza, czy błędy z 2e da się usunąć jedną ogólną wskazówką w kontekście.
 
+> **Co trafia do artykułu.** W artykule wykorzystujemy 58 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g (wskazówka o wyszukiwaniu po nazwie). Pominięte pytania i ich wyniki zostają tu jako materiał roboczy: dotyczą poprawności, nie pokazują wyraźnie interpretacji albo opierają się na zbyt małej liczbie porównań.
+
 **Numeracja:**
 - **Numer** oznacza jedno pytanie bazowe, np. „apteki w pobliżu Dworca Centralnego”.
 - **Litera** oznacza wariant tego pytania. Znaczenie liter jest podane w każdej części.

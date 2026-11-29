@@ -2,6 +2,7 @@
 \label{sec:metoda}
 
 \subsection{Dane, baza i model}
+\label{sec:dane}
 
 Użyliśmy danych OpenStreetMap~\parencite{osm} dla województwa mazowieckiego w formacie Geofabrik~\parencite{geofabrik} (zrzut z 20.11.2026). Dane mają 20 tabel, m.in. z obiektami, drogami, rzekami, budynkami i granicami. Rodzaj obiektu zapisany jest w kolumnie \sql{fclass}, a współrzędne w stopniach (SRID~4326). Dane załadowaliśmy do PostgreSQL z PostGIS~3.6, a zapytania modelu wykonywaliśmy kontem tylko do odczytu.
 
@@ -13,7 +14,7 @@ Dane mają cechy, które łatwo przeoczyć:
   \item granica Warszawy występuje w bazie trzy razy.
 \end{itemize}
 
-Użyliśmy modelu \texttt{claude-sonnet-5-5} przez Claude API~\parencite{claudeapi} z parametrem \texttt{effort} ustawionym na \texttt{medium}. Każda próba była jednym wywołaniem bez historii rozmowy i bez poprawiania zapytania. Model nie miał dostępu do bazy, widział tylko jej opis. Prompt składał się ze stałej instrukcji (\enquote{Wygeneruj jedno zapytanie SELECT odpowiadające na pytanie użytkownika}), kontekstu o bazie i pytania. Model odpowiadał w formacie JSON z dwoma polami. Pole \sql{sql} zawierało zapytanie. Pole \sql{uwagi} było miejscem na krótki komentarz modelu do zapytania, np. jakie założenie przyjął albo czego nie znalazł w opisie bazy. Opis tego pola był neutralny (\enquote{Uwagi do zapytania. Może pozostać pustym ciągiem.}), aby nie zachęcać modelu do komentowania. W części~1 oceniamy tylko pole \sql{sql}.
+Użyliśmy modelu \texttt{claude-sonnet-5-5} przez Claude API~\parencite{claudeapi} z parametrem \texttt{effort} ustawionym na \texttt{medium}. Każda próba była jednym wywołaniem bez historii rozmowy i bez poprawiania zapytania. Model nie miał dostępu do bazy, widział tylko jej opis (wyjątkiem jest test opisany na końcu podrozdz.~\ref{sec:pb2-metoda}). Prompt składał się ze stałej instrukcji (\enquote{Wygeneruj jedno zapytanie SELECT odpowiadające na pytanie użytkownika}), kontekstu o bazie i pytania. Model odpowiadał w formacie JSON z dwoma polami. Pole \sql{sql} zawierało zapytanie. Pole \sql{uwagi} było miejscem na krótki komentarz modelu do zapytania, np. jakie założenie przyjął albo czego nie znalazł w opisie bazy. Opis tego pola był neutralny (\enquote{Uwagi do zapytania. Może pozostać pustym ciągiem.}), aby nie zachęcać modelu do komentowania. W części~1 oceniamy tylko pole \sql{sql}.
 
 \subsection{Część 1 (H1): poziomy kontekstu}
 
@@ -48,7 +49,65 @@ Dla każdego pytania napisaliśmy zapytanie wzorcowe. Zapytanie modelu uznawali�
 Trafność to odsetek poprawnych zapytań na danym poziomie. Wpływ każdej części kontekstu mierzyliśmy przyrostem trafności: struktury bazy jako K0$\to$K1, opisu danych jako K1$\to$K2, a wskazówek i przykładów jako K2$\to$K3. H1 uznajemy za potwierdzoną, jeśli przyrost K1$\to$K2 jest największy.
 
 \subsection{Część 2 (PB2): niejasne określenia}
+\label{sec:pb2-metoda}
 
-\begin{todo}
-Opisać metodę eksperymentu 2. Z zarysu (zin6): \enquote{37 wariantów pytań z niejasnymi określeniami (\enquote{w pobliżu}, \enquote{w 15 minut}, \enquote{w centrum}, \enquote{duże/małe}), każdy 5 razy (stały kontekst K2). W pytaniu zmieniamy sposób poruszania się (pieszo, rowerem, samochodem), miejsce (centrum Warszawy, peryferie, małe miasto), rodzaj szukanego obiektu (apteka, szpital) i wielkość punktu odniesienia (kiosk, lotnisko). Porównujemy średnią wartość, którą model przyjmuje w każdym wariancie.}
-\end{todo}
+Model, ustawienia i format odpowiedzi były takie same jak w części~1 (podrozdz.~\ref{sec:dane}). Kontekst o bazie był stały: poziom K2 (tab.~\ref{tab:poziomy}). To najwyższy z naszych poziomów, który nie zawiera wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają z treści pytania.
+
+Przygotowaliśmy 58 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). Każdy wariant zadaliśmy 10 razy, co dało 580 wywołań. W każdej grupie niejasne określenie jest stałe, a zmieniamy kontekst pytania.
+
+\begin{table}[htb]
+\centering
+\caption{Grupy pytań w części~2 i wartość odczytywana z zapytania.}
+\label{tab:grupy}
+\begin{tabularx}{\textwidth}{l l X r}
+\toprule
+Grupa & Niejasne określenie & Co odczytywaliśmy & Wariantów \\
+\midrule
+A & \enquote{w pobliżu} & promień w metrach & 39 \\
+B & \enquote{w 15 minut} & promień w metrach i przyjętą prędkość & 4 \\
+C & \enquote{w centrum} & obszar centrum: koło o danym promieniu albo granicę dzielnicy & 5 \\
+D & \enquote{duże}, \enquote{małe} & próg powierzchni & 6 \\
+E & nazwy potoczne & szukany obiekt i sposób określania odległości & 4 \\
+\midrule
+\multicolumn{3}{l}{Razem} & 58 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{A: \enquote{w pobliżu}.} Podstawą było pytanie \enquote{Wymień apteki w pobliżu Dworca Centralnego}. Warianty powstały przez zmianę następujących elementów, a porównujemy pary wariantów, które różnią się tylko jednym z nich:
+\begin{itemize}
+  \item sposób poruszania się (\enquote{Idę pieszo.}, \enquote{Jadę samochodem.}, \enquote{Jestem na rowerze.}) albo sytuację pytającego (np.~wózek inwalidzki, małe dziecko, pośpiech),
+  \item miejsce: centrum Warszawy, peryferie Warszawy (stacja Warszawa Płudy), mniejsze miasta (Radom, Siedlce, Tłuszcz) i wsie (Celestynów, Krusze),
+  \item szukany obiekt (apteki albo szpitale) i punkt odniesienia (mały kiosk albo lotnisko),
+  \item samo określenie (np.~\enquote{bardzo blisko}, \enquote{niedaleko}, \enquote{w okolicy}, \enquote{najbliższe}).
+\end{itemize}
+Przykładowy wariant: \enquote{Jadę samochodem. Wymień szpitale w pobliżu stacji Warszawa Płudy.} Inne miejscowości występowały w pytaniu jako \enquote{stacja X}, a Warszawa jako \enquote{Dworzec Centralny}. Dlatego dwa warianty pytały o \enquote{stację Warszawa Centralna}, aby sprawdzić, czy różnica między Warszawą a innymi miejscowościami nie wynika z samego sformułowania.
+
+\paragraph{B: \enquote{w 15 minut}.} Pytaliśmy o szpitale, do których można dotrzeć w 15 minut od Dworca Centralnego: bez informacji o środku transportu oraz pieszo, rowerem i samochodem.
+
+\paragraph{C: \enquote{w centrum}.} Pytaliśmy o kawiarnie i apteki w centrum Warszawy i Płocka oraz o kawiarnie \enquote{w centrum} bez nazwy miasta.
+
+\paragraph{D: \enquote{duże} i \enquote{małe}.} Pytaliśmy o duże i małe parki w trzech miastach różnej wielkości: Warszawie, Radomiu i Płocku.
+
+\paragraph{E: nazwy potoczne.} Pytaliśmy o odległość w linii prostej między dwoma miejscami, z których jedno było podane nazwą potoczną albo niepełną:
+\begin{itemize}
+  \item z Łazienek do Pałacu Kultury i Nauki,
+  \item od pomnika Chopina do Pałacu Kultury i Nauki, bez doprecyzowania i z dopiskiem \enquote{w Łazienkach},
+  \item od metra do Gmachu Głównego Politechniki Warszawskiej, bez nazwy stacji.
+\end{itemize}
+Z zapytania i uwag modelu odczytywaliśmy, jakiego obiektu model szukał i jak określał odległość. Gdy zapytanie zwróciło odległość, ustalaliśmy też, od którego obiektu w bazie została policzona.
+
+\medskip
+Oprócz wartości z zapytania czytaliśmy pole \sql{uwagi}: czy model podał przyjętą wartość i czy zaznaczył, że pytanie jest niejasne. Poza grupą E nie oceniamy poprawności wyniku zapytania, bo dla niejasnego określenia nie ma jednej poprawnej wartości. Wynik zapytania pokazuje tylko skutki interpretacji, np.~pustą odpowiedź, gdy przyjęty promień nie obejmuje żadnego obiektu.
+
+Dla każdego wariantu zestawiamy rozkład wartości z 10 prób i ich medianę, a następnie porównujemy je między wariantami. W grupie E zestawiamy, jakich obiektów model szukał i jak określał odległość w kolejnych próbach.
+
+\subsubsection*{Test z dostępem do bazy}
+
+Sprawdziliśmy też, czy interpretacja zmienia się, gdy model widzi dane. Wszystkie 58 wariantów zadaliśmy ponownie, po 5 razy, ale tym razem w wywołaniu API udostępniliśmy modelowi narzędzie do wykonywania zapytań na bazie. Model mógł więc przed odpowiedzią sprawdzić dane, np.~jak daleko są najbliższe apteki, i dopiero potem podać końcowe zapytanie. Narzędzie miało ograniczenia:
+\begin{itemize}
+  \item wykonywało tylko zapytania SELECT, kontem tylko do odczytu, każde najwyżej 2 minuty,
+  \item zwracało liczbę wierszy i najwyżej 20 pierwszych wierszy wyniku,
+  \item model mógł udzielić najwyżej 8 odpowiedzi na jedno pytanie; w ostatniej narzędzie było wyłączone, więc musiał podać końcowe zapytanie.
+\end{itemize}
+Prompt był taki sam jak w serii głównej, uzupełniony jedynie o informację, że model może sprawdzać dane za pomocą narzędzia. Końcowe zapytania odczytywaliśmy tak samo jak w serii głównej.
