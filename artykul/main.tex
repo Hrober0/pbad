@@ -25,6 +25,10 @@
 \usepackage{multirow}
 \usepackage{graphicx}
 \usepackage{caption}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{xltabular}
+\usepackage{makecell}
 \usepackage{amsmath}
 \usepackage{siunitx}
 \sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
@@ -49,6 +53,8 @@
 % Części do napisania przez osobę od PB2: czerwony blok z tekstem z zarysu (spotkania/zin6-zarys-artykulu.md).
 \newenvironment{todo}{\par\medskip\noindent\color{red}\textbf{TODO.}\ }{\par\medskip}
 \newcommand{\sql}[1]{\texttt{#1}}
+% Rozkład wartości z powtórzeń: 500\razy{10} -> "500 ×10"
+\newcommand{\razy}[1]{\,$\times$#1}
 
 \title{Schemat to za mało?\\[0.3em]
 \large Kontekst bazy danych i niejasne pytania przy generowaniu przestrzennego SQL przez LLM}

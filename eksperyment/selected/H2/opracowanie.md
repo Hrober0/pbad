@@ -4,7 +4,7 @@ Materiał do artykułu. Pytania: [pytania.md](pytania.md). Sposób oceny: [ocena
 
 **Pytanie badawcze PB2:** jak model interpretuje niejasne określenia przestrzenne i nazwy potoczne oraz czy kontekst pytania zmienia wartość, którą przyjmuje? (Dawniej hipoteza H2, którą na spotkaniu 20.11 zamieniliśmy na pytanie badawcze. Analiza jest opisowa, bez testów statystycznych.)
 
-> **Co trafia do artykułu.** W artykule wykorzystujemy 58 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g. Liczby w tym pliku obejmują wszystkie pytania; pominięte zostają tu jako materiał roboczy.
+> **Co trafia do artykułu.** W artykule wykorzystujemy 59 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) i bez pytania 29b („Jadę samochodem.” + „stacja Warszawa Centralna”) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g. Liczby w tym pliku obejmują wszystkie pytania; pominięte zostają tu jako materiał roboczy.
 
 ## Spis treści
 
@@ -201,6 +201,10 @@ Szpitale przy Płudach: **0 wyników we wszystkich 30 próbach 4a–4c.** Przycz
 | 9c | kawiarnie w centrum (bez miasta) | 1000 ×6, 1500 ×4 | zawsze Warszawa, współrzędne z pamięci ×10 | 0/10 |
 | 10a | apteki w centrum Warszawy | 1500 ×7, 2000 ×3 | współrzędne z pamięci ×10 | 0/10 |
 | 10b | apteki w centrum Płocka | 1500 ×8, 1000 ×2 | punkt miejscowości Płock ×10 | 9/10 |
+| 9d | kawiarnie w centrum Kałuszyna (dodane później) | 1000 ×7, 500 ×3 | punkt miasta Kałuszyn (`town`) z bazy ×10 | 10/10 |
+| 10d | apteki w centrum Kałuszyna (dodane później) | 1000 ×10 | punkt miasta Kałuszyn (`town`) z bazy ×10 | 7/10 |
+
+Pytania 9d i 10d dodaliśmy po dyskusji wyników, żeby mieć trzy wielkości miasta. Promień centrum malał z wielkością miasta: Warszawa najczęściej 1500 m, Płock 1000–1500 m, Kałuszyn najczęściej 1000 m. Model nie pomylił miasta Kałuszyn z wsią o tej samej nazwie i nie zgłosił niejasności. W próbnym uruchomieniu przed dodaniem pytań kawiarnie w Kałuszynie dały 500 ×7, 1000 ×3, a w serii 1000 ×7, 500 ×3, więc różnicy między kawiarniami a aptekami nie traktujemy jako wyniku. W teście z dostępem do bazy model też brał punkt miasta i 1000 m (kawiarnie 1000 ×4, 1500 ×1), choć w uwagach sam zauważał, że w okolicy nie ma żadnej kawiarni.
 
 - **Ani razu granica administracyjna (0/50),** choć K2 mówi, że dzielnice Warszawy to `admin_level9`. Śródmieście ma 15,6 km², a koło o promieniu 1,5 km to 7,1 km², mniej niż połowa.
 - **Środek „centrum Warszawy” to zawsze ten sam punkt z pamięci,** ok. 470 m od punktu PKiN w bazie. Model opisuje go jako „okolice Pałacu Kultury i Nauki”.

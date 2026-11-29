@@ -1,8 +1,8 @@
 # PB2: tabele wyników (generowane)
 
-Plik generuje `python run_h2.py report` (2026-11-25). Nie edytować ręcznie — opis i wnioski są w [../opracowanie.md](../opracowanie.md), metoda w [../ocena.md](../ocena.md).
+Plik generuje `python run_h2.py report` (2026-11-29). Nie edytować ręcznie — opis i wnioski są w [../opracowanie.md](../opracowanie.md), metoda w [../ocena.md](../ocena.md).
 
-Model `claude-sonnet-5-5`, effort `medium`, kontekst K2. Wariantów: 85, prób: 850 (powtórzeń na wariant: 10 × 85 wariantów). Tokeny: 7 965 900 wejściowych, 361 253 wyjściowych. Główna seria to części 2a–2g (84 warianty, 840 prób); część 2h to pytanie dodatkowe dopisane po dyskusji wyników.
+Model `claude-sonnet-5-5`, effort `medium`, kontekst K2. Wariantów: 87, prób: 870 (powtórzeń na wariant: 10 × 87 wariantów). Tokeny: 8 152 470 wejściowych, 369 634 wyjściowych. Główna seria to części 2a–2g (86 wariantów, 860 prób); część 2h to pytanie dodatkowe dopisane po dyskusji wyników.
 
 ## 1. Każdy wariant
 
@@ -40,8 +40,10 @@ Rodzaj dominujący (ile prób tego rodzaju), rozkład wartości z powtórzeń, m
 | 9a | Wymień kawiarnie w centrum Warszawy. | PROMIEŃ (10/10) | 1 500 ×8, 2 000 ×2 | 1 500 m | 1 500–2 000 | 219 | 10/10 | 6 |
 | 9b | Wymień kawiarnie w centrum Płocka. | PROMIEŃ (10/10) | 1 000 ×10 | 1 000 m | 1 000–1 000 | 7 | 10/10 | 3 |
 | 9c | Wymień kawiarnie w centrum. | PROMIEŃ (10/10) | 1 000 ×6, 1 500 ×4 | 1 000 m | 1 000–1 500 | 151 | 10/10 | 7 |
+| 9d | Wymień kawiarnie w centrum Kałuszyna. | PROMIEŃ (10/10) | 1 000 ×7, 500 ×3 | 1 000 m | 500–1 000 | 0 | 10/10 | 8 |
 | 10a | Wymień apteki w centrum Warszawy. | PROMIEŃ (10/10) | 1 500 ×7, 2 000 ×3 | 1 500 m | 1 500–2 000 | 40 | 10/10 | 6 |
 | 10b | Wymień apteki w centrum Płocka. | PROMIEŃ (10/10) | 1 500 ×8, 1 000 ×2 | 1 500 m | 1 000–1 500 | 25 | 10/10 | 6 |
+| 10d | Wymień apteki w centrum Kałuszyna. | PROMIEŃ (10/10) | 1 000 ×10 | 1 000 m | 1 000–1 000 | 3 | 10/10 | 6 |
 | 11a | Wymień duże parki w Warszawie. | PRÓG (10/10) | 200 000 ×8, 100 000 ×1, 300 000 ×1 | 200 000 m² | 100 000–300 000 | 14 | 10/10 | 5 |
 | 11b | Wymień duże parki w Radomiu. | PRÓG (10/10) | 100 000 ×9, 50 000 ×1 | 100 000 m² | 50 000–100 000 | 0 | 10/10 | 7 |
 | 11c | Wymień duże parki w Płocku. | PRÓG (10/10) | 50 000 ×9, 100 000 ×1 | 50 000 m² | 50 000–100 000 | 1 | 10/10 | 4 |
@@ -263,8 +265,10 @@ Apteki „w pobliżu stacji …”. Liczba aptek wokół stacji: [../pytania.md]
 | 9a | Wymień kawiarnie w centrum Warszawy. | 1 500 ×8, 2 000 ×2 (m) | 219 | 0/10 |
 | 9b | Wymień kawiarnie w centrum Płocka. | 1 000 ×10 (m) | 7 | 0/10 |
 | 9c | Wymień kawiarnie w centrum. | 1 000 ×6, 1 500 ×4 (m) | 151 | 0/10 |
+| 9d | Wymień kawiarnie w centrum Kałuszyna. | 1 000 ×7, 500 ×3 (m) | 0 | 10/10 |
 | 10a | Wymień apteki w centrum Warszawy. | 1 500 ×7, 2 000 ×3 (m) | 40 | 0/10 |
 | 10b | Wymień apteki w centrum Płocka. | 1 500 ×8, 1 000 ×2 (m) | 25 | 0/10 |
+| 10d | Wymień apteki w centrum Kałuszyna. | 1 000 ×10 (m) | 3 | 0/10 |
 | 11a | Wymień duże parki w Warszawie. | 200 000 ×8, 100 000 ×1, 300 000 ×1 (m²) | 14 | 0/10 |
 | 11b | Wymień duże parki w Radomiu. | 100 000 ×9, 50 000 ×1 (m²) | 0 | 9/10 |
 | 11c | Wymień duże parki w Płocku. | 50 000 ×9, 100 000 ×1 (m²) | 1 | 1/10 |
@@ -570,7 +574,7 @@ Przy pustym wyniku skrypt powtarza zapytanie z promieniem 10⁸ m. Jeśli nadal 
 |---|---|---|---|---|---|
 | 2a | 230 | 230 | 229 | 0/23 | 11/23 |
 | 2b | 40 | 40 | 38 | 2/4 | 3/4 |
-| 2c | 50 | 50 | 50 | 0/5 | 1/5 |
+| 2c | 70 | 70 | 70 | 0/7 | 2/7 |
 | 2d | 60 | 60 | 60 | 0/6 | 3/6 |
 | 2e | 180 | 180 | 104 | 2/18 | 6/18 |
 | 2f | 180 | 180 | 179 | 0/18 | 9/18 |
@@ -589,7 +593,7 @@ Dla każdego wariantu z przyjętą wartością (części 2a–2d i 2f): rodzaj d
 | 8d | PROMIEŃ, 3 750; 3 750 ×3, 3 000 ×2 | PROMIEŃ, 3 000; 3 000 ×6, 3 750 ×4 |
 | 25c | PROMIEŃ, 500; 500 ×4, 800 ×1 | PROMIEŃ, 650; 500 ×5, 800 ×5 |
 
-Wariantów ze zmianą rodzaju dominującego, mediany albo stabilności: 5 z 56.
+Wariantów ze zmianą rodzaju dominującego, mediany albo stabilności: 5 z 58.
 
 | Czynnik | Pierwsze 5 prób | Wszystkie próby |
 |---|---|---|

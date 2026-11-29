@@ -72,10 +72,13 @@ def write_report() -> str:
     model = Counter(a["model"] for a in answers).most_common(1)[0][0]
     effort = Counter(a["effort"] for a in answers).most_common(1)[0][0]
     reps = Counter(len(g) for g in by_variant.values())
+    main_variants = [vid for vid, v in variants.items() if v.part != "2h" and vid in by_variant]
+    main_trials = sum(len(by_variant[vid]) for vid in main_variants)
     w(f"Model `{model}`, effort `{effort}`, kontekst K2. Wariantów: {len(by_variant)}, prób: {len(answers)} "
       f"(powtórzeń na wariant: {', '.join(f'{k} × {v} wariantów' for k, v in sorted(reps.items()))}). "
       f"Tokeny: {fmt(tin)} wejściowych, {fmt(tout)} wyjściowych. "
-      "Główna seria to części 2a–2g (84 warianty, 840 prób); część 2h to pytanie dodatkowe dopisane po dyskusji wyników.\n")
+      f"Główna seria to części 2a-2g ({len(main_variants)} wariantów, {main_trials} prób); "
+      "część 2h to pytanie dodatkowe dopisane po dyskusji wyników.\n")
 
     # ------------------------------------------------------------ warianty
     w("## 1. Każdy wariant\n")

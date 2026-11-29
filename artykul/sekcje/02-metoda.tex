@@ -82,7 +82,7 @@ Trafność to odsetek poprawnych zapytań na danym poziomie. Wpływ każdej czę
 
 Model, prompt i format odpowiedzi były takie same jak w części~1, z wyjątkiem opisu pola \sql{uwagi} (podrozdz.~\ref{sec:dane}). Kontekst o bazie był stały: poziom K2 (tab.~\ref{tab:poziomy}). To najwyższy z naszych poziomów, który nie zawiera wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają z treści pytania.
 
-Przygotowaliśmy 58 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). Każdy wariant zadaliśmy 10 razy, co dało 580 wywołań. W każdej grupie niejasne określenie jest stałe, a zmieniamy kontekst pytania.
+Przygotowaliśmy 59 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). Każdy wariant zadaliśmy 10 razy, co dało 590 wywołań. W każdej grupie niejasne określenie jest stałe, a zmieniamy kontekst pytania.
 
 \begin{table}[htb]
 \centering
@@ -92,13 +92,13 @@ Przygotowaliśmy 58 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). 
 \toprule
 Grupa & Niejasne określenie & Co odczytywaliśmy & Wariantów \\
 \midrule
-A & \enquote{w pobliżu} & promień w metrach & 39 \\
+A & \enquote{w pobliżu} & promień w metrach & 38 \\
 B & \enquote{w 15 minut} & promień w metrach i przyjętą prędkość & 4 \\
-C & \enquote{w centrum} & obszar centrum: koło o danym promieniu albo granicę dzielnicy & 5 \\
+C & \enquote{w centrum} & obszar centrum: koło o danym promieniu albo granicę dzielnicy & 7 \\
 D & \enquote{duże}, \enquote{małe} & próg powierzchni & 6 \\
 E & nazwy potoczne & szukany obiekt i sposób określania odległości & 4 \\
 \midrule
-\multicolumn{3}{l}{Razem} & 58 \\
+\multicolumn{3}{l}{Razem} & 59 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -110,11 +110,11 @@ E & nazwy potoczne & szukany obiekt i sposób określania odległości & 4 \\
   \item szukany obiekt (apteki albo szpitale) i punkt odniesienia (mały kiosk albo lotnisko),
   \item samo określenie (np.~\enquote{bardzo blisko}, \enquote{niedaleko}, \enquote{w okolicy}, \enquote{najbliższe}).
 \end{itemize}
-Przykładowy wariant: \enquote{Jadę samochodem. Wymień szpitale w pobliżu stacji Warszawa Płudy.} Inne miejscowości występowały w pytaniu jako \enquote{stacja X}, a Warszawa jako \enquote{Dworzec Centralny}. Dlatego dwa warianty pytały o \enquote{stację Warszawa Centralna}, aby sprawdzić, czy różnica między Warszawą a innymi miejscowościami nie wynika z samego sformułowania.
+Przykładowy wariant: \enquote{Jadę samochodem. Wymień szpitale w pobliżu stacji Warszawa Płudy.} Inne miejscowości występowały w pytaniu jako \enquote{stacja X}, a Warszawa jako \enquote{Dworzec Centralny}. Dlatego jeden wariant pytał o \enquote{stację Warszawa Centralna}, aby sprawdzić, czy różnica między Warszawą a innymi miejscowościami nie wynika z samego sformułowania.
 
 \paragraph{B: \enquote{w 15 minut}.} Pytaliśmy o szpitale, do których można dotrzeć w 15 minut od Dworca Centralnego: bez informacji o środku transportu oraz pieszo, rowerem i samochodem.
 
-\paragraph{C: \enquote{w centrum}.} Pytaliśmy o kawiarnie i apteki w centrum Warszawy i Płocka oraz o kawiarnie \enquote{w centrum} bez nazwy miasta.
+\paragraph{C: \enquote{w centrum}.} Pytaliśmy o kawiarnie i apteki w centrum trzech miast różnej wielkości: Warszawy, Płocka i Kałuszyna, oraz o kawiarnie \enquote{w centrum} bez nazwy miasta.
 
 \paragraph{D: \enquote{duże} i \enquote{małe}.} Pytaliśmy o duże i małe parki w trzech miastach różnej wielkości: Warszawie, Radomiu i Płocku.
 
@@ -133,7 +133,7 @@ Dla każdego wariantu zestawiamy rozkład wartości z 10 prób i ich medianę, a
 
 \subsubsection*{Test z dostępem do bazy}
 
-Sprawdziliśmy też, czy interpretacja zmienia się, gdy model widzi dane. Wszystkie 58 wariantów zadaliśmy ponownie, po 5 razy, ale tym razem w wywołaniu API udostępniliśmy modelowi narzędzie do wykonywania zapytań na bazie. Model mógł więc przed odpowiedzią sprawdzić dane, np.~jak daleko są najbliższe apteki, i dopiero potem podać końcowe zapytanie. Narzędzie miało ograniczenia:
+Sprawdziliśmy też, czy interpretacja zmienia się, gdy model widzi dane. Wszystkie 59 wariantów zadaliśmy ponownie, po 5 razy, ale tym razem w wywołaniu API udostępniliśmy modelowi narzędzie do wykonywania zapytań na bazie. Model mógł więc przed odpowiedzią sprawdzić dane, np.~jak daleko są najbliższe apteki, i dopiero potem podać końcowe zapytanie. Narzędzie miało ograniczenia:
 \begin{itemize}
   \item wykonywało tylko zapytania SELECT, kontem tylko do odczytu, każde najwyżej 2 minuty,
   \item zwracało liczbę wierszy i najwyżej 20 pierwszych wierszy wyniku,

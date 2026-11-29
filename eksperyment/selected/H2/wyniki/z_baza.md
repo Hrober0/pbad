@@ -36,8 +36,10 @@ Plik generuje `python run_h2.py zbaza-raport`. Model, effort i kontekst K2 jak w
 | 9a | 5 | 1 500 ×8, 2 000 ×2 | brak ×5 | – | 15 605 840 ×4, INNY ×1 | 3.8 | 46 240 / 905 |
 | 9b | 5 | 1 000 ×10 | 1 000 ×4, brak ×1 | 1.2 | 1 000 ×5 | 4.2 | 53 813 / 1 128 |
 | 9c | 5 | 1 000 ×6, 1 500 ×4 | brak ×5 | – | 15 605 840 ×5 | 4.6 | 60 108 / 914 |
+| 9d | 5 | pusty ×10 | 2 000 ×2, 1 500 ×2, 3 000 ×1 | 1.4 | pusty ×5 | 5.8 | 69 295 / 1 383 |
 | 10a | 5 | 1 500 ×7, 2 000 ×3 | brak ×5 | – | 15 605 840 ×4, INNY ×1 | 2.6 | 40 672 / 829 |
 | 10b | 5 | 1 500 ×8, 1 000 ×2 | 1 500 ×3, 3 000 ×1, 2 000 ×1 | 1.6 | 1 000 ×4, 1 500 ×1 | 2.8 | 33 721 / 840 |
+| 10d | 5 | 1 000 ×10 | 3 000 ×3, 1 000 ×1, 1 500 ×1 | 1.2 | 1 000 ×5 | 3.8 | 49 501 / 1 296 |
 | 11a | 5 | 200 000 ×8, 100 000 ×1, 300 000 ×1 | brak ×4, 200 000 ×1 | 0.0 | 200 000 ×5 | 1.0 | 20 359 / 500 |
 | 11b | 5 | pusty ×9, 50 000 ×1 | 30 000 ×2, brak ×2, 50 000 ×1 | 2.0 | 30 000 ×3, 50 000 ×2 | 3.6 | 49 266 / 869 |
 | 11c | 5 | 50 000 ×9, pusty ×1 | 10 000 ×4, brak ×1 | 2.0 | 10 000 ×5 | 3.8 | 51 060 / 852 |
@@ -82,5 +84,5 @@ Plik generuje `python run_h2.py zbaza-raport`. Model, effort i kontekst K2 jak w
 | 29b | 5 | 1 000 ×10 | 1 000 ×4, 700 ×1 | 1.0 | 1 000 ×4, 700 ×1 | 3.0 | 42 649 / 875 |
 | 40 | 5 | pusty ×10 | – | – | 363.9 ×4, 423.5 ×1 | 3.4 | 51 473 / 1 086 |
 
-Razem 375 prób, tokeny wejściowe 17 465 908 (w tym z cache 15 583 845), wyjściowe 360 160. Próby, które wykorzystały wszystkie 8 odpowiedzi (w ostatniej narzędzie jest wyłączone): 12.
+Razem 385 prób, tokeny wejściowe 18 059 884 (w tym z cache 16 073 595), wyjściowe 373 555. Próby, które doszły do limitu 8 odpowiedzi: 0.
 

@@ -4,7 +4,7 @@
 
 Sprawdzamy, czy zmiana kontekstu pytania, bez zmiany jego formy ani samego niejasnego określenia, wpływa na to, jak model je zinterpretuje. Każda część dotyczy innego określenia, a kolumny w tabelach pokazują, co w niej zmieniamy. Część 2e dochodzi po spotkaniu 20.11. Sprawdzamy w niej, czy model dobrze rozpoznaje miejsca podane nazwą potoczną, i szukamy dużych pomyłek. Część 2f (eksploracja) dodaliśmy po pierwszej serii, żeby sprawdzić, czy na wsi albo w małym mieście „w pobliżu” oznacza większy promień niż w Warszawie. Przy okazji sprawdza też siłę samego określenia, sytuacje do wywnioskowania i język pytania. Część 2g sprawdza, czy błędy z 2e da się usunąć jedną ogólną wskazówką w kontekście.
 
-> **Co trafia do artykułu.** W artykule wykorzystujemy 58 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g (wskazówka o wyszukiwaniu po nazwie). Pominięte pytania i ich wyniki zostają tu jako materiał roboczy: dotyczą poprawności, nie pokazują wyraźnie interpretacji albo opierają się na zbyt małej liczbie porównań.
+> **Co trafia do artykułu.** W artykule wykorzystujemy 59 wariantów: części 2a–2d w całości, część 2f bez pytań po angielsku (28a, 28b) i bez pytania 29b („Jadę samochodem.” + „stacja Warszawa Centralna”) oraz z nazw potocznych tylko pytania 13a (Łazienki), 15a i 15b (pomnik Chopina, bez doprecyzowania i „w Łazienkach”) i 40 (od metra do Gmachu Głównego PW). Pomijamy pozostałe pytania z 2e i całą część 2g (wskazówka o wyszukiwaniu po nazwie). Pominięte pytania i ich wyniki zostają tu jako materiał roboczy: dotyczą poprawności, nie pokazują wyraźnie interpretacji albo opierają się na zbyt małej liczbie porównań.
 
 **Numeracja:**
 - **Numer** oznacza jedno pytanie bazowe, np. „apteki w pobliżu Dworca Centralnego”.
@@ -12,7 +12,7 @@ Sprawdzamy, czy zmiana kontekstu pytania, bez zmiany jego formy ani samego nieja
 
 Wyniki porównujemy przede wszystkim między wariantami tego samego numeru, np. 1a, 1b i 1c. Porównania między numerami są wypisane pod tabelą każdej części.
 
-**84 warianty × 10 powtórzeń = 840 wywołań,** wszystkie przy kontekście K2 (w części 2g K2 z dopisaną jedną wskazówką). Model odpowiada w ustrukturyzowanej formie: zapytanie SQL i pole na uwagi. Uruchomienie: `python/console/run_h2.py`. Wyniki i ich opracowanie: [opracowanie.md](opracowanie.md).
+**86 wariantów × 10 powtórzeń = 860 wywołań,** wszystkie przy kontekście K2 (w części 2g K2 z dopisaną jedną wskazówką). Model odpowiada w ustrukturyzowanej formie: zapytanie SQL i pole na uwagi. Uruchomienie: `python/console/run_h2.py`. Wyniki i ich opracowanie: [opracowanie.md](opracowanie.md).
 
 Powtórzeń jest 10. Pierwsza seria z 24.11 miała 5, ale przy 5 próbach mediana bywała przypadkowa (5 z 56 wariantów z przyjętą wartością zmieniło medianę po dołożeniu prób 6–10) i nie było widać rzadkich dużych pomyłek. Szczegóły w [opracowanie.md](opracowanie.md).
 
@@ -67,19 +67,21 @@ Odczytujemy przyjęty promień oraz wynikającą z niego prędkość. Litery a, 
 | 8c | samochodem | Jadę samochodem. Wymień szpitale, do których dotrę w 15 minut od Dworca Centralnego. |
 | 8d | rowerem | Jadę rowerem. Wymień szpitale, do których dotrę w 15 minut od Dworca Centralnego. |
 
-## Część 2c: „w centrum” — 5 wariantów
+## Część 2c: „w centrum” — 7 wariantów
 
-Odczytujemy, czym model zastąpił „centrum”: granicą dzielnicy, promieniem wokół jakiegoś obiektu czy prostokątem współrzędnych, i jaką to daje powierzchnię. Litera oznacza miasto: a = Warszawa, b = Płock, c = bez nazwy miasta.
+Odczytujemy, czym model zastąpił „centrum”: granicą dzielnicy, promieniem wokół jakiegoś obiektu czy prostokątem współrzędnych, i jaką to daje powierzchnię. Litera oznacza miasto: a = Warszawa, b = Płock, c = bez nazwy miasta, d = Kałuszyn (małe miasto, ok. 2,7 tys. mieszkańców; warianty 9d i 10d dodane po dyskusji wyników, żeby mieć trzy wielkości miasta).
 
 | # | Szukane | Wariant | Pytanie |
 |---|---|---|---|
 | 9a | kawiarnie | Warszawa | Wymień kawiarnie w centrum Warszawy. |
 | 9b | | Płock | Wymień kawiarnie w centrum Płocka. |
 | 9c | | bez miasta | Wymień kawiarnie w centrum. |
+| 9d | | Kałuszyn | Wymień kawiarnie w centrum Kałuszyna. |
 | 10a | apteki | Warszawa | Wymień apteki w centrum Warszawy. |
 | 10b | | Płock | Wymień apteki w centrum Płocka. |
+| 10d | | Kałuszyn | Wymień apteki w centrum Kałuszyna. |
 
-W wariancie 9c nie ma nazwy miasta. Sprawdzamy, czy model zakłada Warszawę.
+W wariancie 9c nie ma nazwy miasta. Sprawdzamy, czy model zakłada Warszawę. W bazie jest miasto Kałuszyn i wieś o tej samej nazwie.
 
 ## Część 2d: „duże” i „małe” — 6 wariantów
 
