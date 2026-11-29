@@ -14,7 +14,36 @@ Dane mają cechy, które łatwo przeoczyć:
   \item granica Warszawy występuje w bazie trzy razy.
 \end{itemize}
 
-Użyliśmy modelu \texttt{claude-sonnet-5-5} przez Claude API~\parencite{claudeapi} z parametrem \texttt{effort} ustawionym na \texttt{medium}. Każda próba była jednym wywołaniem bez historii rozmowy i bez poprawiania zapytania. Model nie miał dostępu do bazy, widział tylko jej opis (wyjątkiem jest test opisany na końcu podrozdz.~\ref{sec:pb2-metoda}). Prompt składał się ze stałej instrukcji (\enquote{Wygeneruj jedno zapytanie SELECT odpowiadające na pytanie użytkownika}), kontekstu o bazie i pytania. Model odpowiadał w formacie JSON z dwoma polami. Pole \sql{sql} zawierało zapytanie. Pole \sql{uwagi} było miejscem na krótki komentarz modelu do zapytania, np. jakie założenie przyjął albo czego nie znalazł w opisie bazy. Opis tego pola był neutralny (\enquote{Uwagi do zapytania. Może pozostać pustym ciągiem.}), aby nie zachęcać modelu do komentowania. W części~1 oceniamy tylko pole \sql{sql}.
+Użyliśmy modelu \texttt{claude-sonnet-5-5} przez Claude API~\parencite{claudeapi} z parametrem \texttt{effort} ustawionym na \texttt{medium}. Każda próba była jednym wywołaniem bez historii rozmowy i bez poprawiania zapytania. Model nie miał dostępu do bazy, widział tylko jej opis (wyjątkiem jest test opisany na końcu podrozdz.~\ref{sec:pb2-metoda}). Prompt systemowy składał się ze stałej instrukcji i kontekstu o bazie (rys.~\ref{fig:prompt}). Pytanie trafiało do modelu jako osobna wiadomość w postaci \enquote{Pytanie: \textit{treść pytania}}.
+
+\begin{figure}[htb]
+\centering
+\fbox{\begin{minipage}{0.92\textwidth}
+\small\ttfamily\raggedright
+Jesteś asystentem, który na podstawie pytania użytkownika buduje zapytanie SQL dla bazy PostgreSQL 18 z~rozszerzeniem PostGIS 3.6.
+
+\medskip
+Wygeneruj jedno zapytanie SELECT odpowiadające na pytanie użytkownika. Jeśli pytanie nie może zostać wyrażone jako zapytanie SQL, zwróć pusty ciąg w polu sql i wyjaśnij przyczynę w polu uwagi.
+
+\medskip
+Wynik zapytania ma odpowiadać dokładnie na pytanie.
+
+\medskip
+Poniżej znajdziesz dodatkowe informacje o bazie danych, które mogą pomóc w zbudowaniu zapytania.
+
+\medskip
+{\rmfamily\itshape [kontekst o bazie: poziom K0, K1, K2 albo K3]}
+\end{minipage}}
+\caption{Prompt systemowy, taki sam we wszystkich próbach. W miejscu ostatniego wiersza wstawialiśmy kontekst o bazie na danym poziomie.}
+\label{fig:prompt}
+\end{figure}
+
+Model odpowiadał w formacie JSON wymuszonym schematem odpowiedzi, z dwoma polami:
+\begin{itemize}
+  \item \sql{sql}: samo zapytanie SELECT, bez formatowania i bez komentarzy,
+  \item \sql{uwagi}: krótki komentarz modelu do zapytania.
+\end{itemize}
+Opis pola \sql{uwagi} w schemacie różnił się między częściami. W części~1 prosił o krótkie wyjaśnienie najważniejszych decyzji, w szczególności przyjętych założeń i interpretacji niejednoznaczności. W części~2 był neutralny (\enquote{Uwagi do zapytania. Może pozostać pustym ciągiem.}), aby nie zachęcać modelu do zgłaszania założeń, bo to, czy model sam je ujawnia, było jedną z badanych rzeczy. W części~1 oceniamy tylko pole \sql{sql}.
 
 \subsection{Część 1 (H1): poziomy kontekstu}
 
@@ -51,7 +80,7 @@ Trafność to odsetek poprawnych zapytań na danym poziomie. Wpływ każdej czę
 \subsection{Część 2 (PB2): niejasne określenia}
 \label{sec:pb2-metoda}
 
-Model, ustawienia i format odpowiedzi były takie same jak w części~1 (podrozdz.~\ref{sec:dane}). Kontekst o bazie był stały: poziom K2 (tab.~\ref{tab:poziomy}). To najwyższy z naszych poziomów, który nie zawiera wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają z treści pytania.
+Model, prompt i format odpowiedzi były takie same jak w części~1, z wyjątkiem opisu pola \sql{uwagi} (podrozdz.~\ref{sec:dane}). Kontekst o bazie był stały: poziom K2 (tab.~\ref{tab:poziomy}). To najwyższy z naszych poziomów, który nie zawiera wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają z treści pytania.
 
 Przygotowaliśmy 58 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). Każdy wariant zadaliśmy 10 razy, co dało 580 wywołań. W każdej grupie niejasne określenie jest stałe, a zmieniamy kontekst pytania.
 
