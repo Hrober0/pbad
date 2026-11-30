@@ -4,7 +4,7 @@
 \subsection{Dane, baza i model}
 \label{sec:dane}
 
-Użyliśmy danych OpenStreetMap~\parencite{osm} dla województwa mazowieckiego w formacie Geofabrik~\parencite{geofabrik} (zrzut z 20.11.2026). Dane mają 20 tabel, m.in. z obiektami, drogami, rzekami, budynkami i granicami. Rodzaj obiektu zapisany jest w kolumnie \sql{fclass}, a współrzędne w stopniach (SRID~4326). Dane załadowaliśmy do PostgreSQL z PostGIS~3.6, a zapytania modelu wykonywaliśmy kontem tylko do odczytu.
+Użyliśmy danych OpenStreetMap~\parencite{osm} dla województwa mazowieckiego w formacie Geofabrik~\parencite{geofabrik} (zrzut z 20.11.2026). Dane mają 20 tabel, m.in. z obiektami, drogami, rzekami, budynkami i granicami. Rodzaj obiektu zapisany jest w kolumnie \sql{fclass}, a współrzędne w stopniach (SRID~4326). Dane załadowaliśmy do PostgreSQL z PostGIS~3.6. Zapytania modelu wykonywaliśmy skryptem, w wyniki porównaliśmy ręcznie.
 
 Dane mają cechy, które łatwo przeoczyć:
 \begin{itemize}
@@ -65,9 +65,8 @@ K3 & + wskazówki do pisania zapytań i 5 przykładów pytanie--SQL & \num{12160
 \end{tabularx}
 \end{table}
 
-Przygotowaliśmy 20 pytań, po 4 z pięciu kategorii: zakresowe (Z), najbliższych sąsiadów (N), złączenia przestrzenne (J), agregacje (A)~\parencite{liu2023nalspatial} i pomiary (M). Pytania były napisane zwykłym językiem, np. \enquote{Ile supermarketów jest w Warszawie?}. Każde pytanie zadaliśmy na każdym poziomie 3 razy, co dało 240 zapytań.
+Przygotowaliśmy 20 pytań, po 4 z pięciu kategorii: zakresowe, najbliższych sąsiadów, złączenia przestrzenne, agregacje~\parencite{liu2023nalspatial} i pomiary. Pytania były napisane zwykłym językiem, np. \enquote{Ile supermarketów jest w Warszawie?}. Każde pytanie zadaliśmy na każdym poziomie 3 razy, co dało 240 zapytań.
 
-\newpage
 Dla każdego pytania napisaliśmy zapytanie wzorcowe. Zapytanie modelu uznawaliśmy za poprawne, gdy dawało ten sam wynik co wzorzec. Porównywaliśmy tylko kolumny kluczowe, kolejność wierszy braliśmy pod uwagę tylko w pytaniach o najbliższe obiekty, a liczby mogły się różnić o 1\%. Niektóre pytania można poprawnie zrozumieć na dwa sposoby, a żaden poziom kontekstu nie mówi modelowi, który wybrać. Dla takich pytań oprócz wzorca przygotowaliśmy \emph{warianty dopuszczalne}, czyli dodatkowe zapytania wzorcowe. Odpowiedź modelu uznawaliśmy za poprawną, gdy zgadzała się z wzorcem albo z którymkolwiek wariantem. Warianty obejmują trzy przypadki:
 \begin{itemize}
   \item odległość od obiektu odniesienia liczona od jego obrysu albo od jego środka, np. Pałac Kultury--Stadion Narodowy to 2502~m między obrysami i ok. 2860~m między środkami,
@@ -77,10 +76,11 @@ Dla każdego pytania napisaliśmy zapytanie wzorcowe. Zapytanie modelu uznawali�
 
 Trafność to odsetek poprawnych zapytań na danym poziomie. Wpływ każdej części kontekstu mierzyliśmy przyrostem trafności: struktury bazy jako K0$\to$K1, opisu danych jako K1$\to$K2, a wskazówek i przykładów jako K2$\to$K3. H1 uznajemy za potwierdzoną, jeśli przyrost K1$\to$K2 jest największy.
 
+\newpage
 \subsection{Część 2 (PB2): niejasne określenia}
 \label{sec:pb2-metoda}
 
-Model, prompt i format odpowiedzi były takie same jak w części~1, z wyjątkiem opisu pola \sql{uwagi} (podrozdz.~\ref{sec:dane}). Kontekst o bazie był stały: poziom K2 (tab.~\ref{tab:poziomy}). To najwyższy z naszych poziomów, który nie zawiera wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają z treści pytania.
+Model, prompt i format odpowiedzi były takie same jak w części~1, z wyjątkiem opisu pola \sql{uwagi} (podrozdz.~\ref{sec:dane}). Zadbaliśmy aby wykorzystywany kontekst nie zawierał wskazówek ani przykładów zapytań. Takie wskazówki i przykłady (np.~\enquote{w promieniu 400~m}) mogłyby podsunąć modelowi interpretację niejasnego określenia. Dzięki stałemu kontekstowi różnice między wariantami wynikają tylko z treści pytania.
 
 Przygotowaliśmy 59 wariantów pytań w pięciu grupach (tab.~\ref{tab:grupy}). Każdy wariant zadaliśmy 10 razy, co dało 590 wywołań. W każdej grupie niejasne określenie jest stałe, a zmieniamy kontekst pytania.
 
@@ -112,9 +112,9 @@ E & nazwy potoczne & szukany obiekt i sposób określania odległości & 4 \\
 \end{itemize}
 Przykładowy wariant: \enquote{Jadę samochodem. Wymień szpitale w pobliżu stacji Warszawa Płudy.} Inne miejscowości występowały w pytaniu jako \enquote{stacja X}, a Warszawa jako \enquote{Dworzec Centralny}. Dlatego jeden wariant pytał o \enquote{stację Warszawa Centralna}, aby sprawdzić, czy różnica między Warszawą a innymi miejscowościami nie wynika z samego sformułowania.
 
-\paragraph{B: \enquote{w 15 minut}.} Pytaliśmy o szpitale, do których można dotrzeć w 15 minut od Dworca Centralnego: bez informacji o środku transportu oraz pieszo, rowerem i samochodem.
+\paragraph{B: \enquote{w 15 minut}.} Pytaliśmy o szpitale, do których można dotrzeć w 15 minut od Dworca Centralnego: bez informacji o środku transportu, pieszo, rowerem albo samochodem.
 
-\paragraph{C: \enquote{w centrum}.} Pytaliśmy o kawiarnie i apteki w centrum trzech miast różnej wielkości: Warszawy, Płocka i Kałuszyna, oraz o kawiarnie \enquote{w centrum} bez nazwy miasta.
+\paragraph{C: \enquote{w centrum}.} Pytaliśmy o kawiarnie i apteki w centrum trzech miast różnej wielkości: Warszawy, Płocka i Kałuszyna lub o kawiarnie \enquote{w centrum} bez nazwy miasta.
 
 \paragraph{D: \enquote{duże} i \enquote{małe}.} Pytaliśmy o duże i małe parki w trzech miastach różnej wielkości: Warszawie, Radomiu i Płocku.
 

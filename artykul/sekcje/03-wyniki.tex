@@ -1,3 +1,4 @@
+\newpage
 \section{Wyniki}
 \label{sec:wyniki}
 
@@ -44,7 +45,7 @@ nieznaleziony obiekt odniesienia (pusty wynik) & 0 & 0 & 8 & 4 \\
 \end{tabularx}
 \end{table}
 
-Jedynie pomiary (kategoria M) pogorszyły się na K3: 7, 8, 8 i 5 poprawnych na 12. Wskazówka \enquote{dopasowuj nazwy po fragmencie} sprawiła, że model doliczał do Wisły starorzecze \enquote{Stara Wisła}. Dwóch spodziewanych błędów prawie nie było: model rzutował na \sql{geography}, aby liczyć w metrach, w 83--88\% zapytań już na K0, i ani razu nie wpisał współrzędnych z pamięci. Zapytania były przy tym mało powtarzalne: tylko 4 z 80 par pytanie--poziom dały ten sam SQL we wszystkich trzech próbach.
+Jedynie pomiary pogorszyły się na K3: 7, 8, 8 i 5 poprawnych na 12. Wskazówka \enquote{dopasowuj nazwy po fragmencie} sprawiła, że model doliczał do Wisły starorzecze \enquote{Stara Wisła}. Dwóch spodziewanych błędów prawie nie było: model rzutował na \sql{geography}, aby liczyć w metrach, w 83--88\% zapytań już na K0, i ani razu nie wpisał współrzędnych z pamięci. Zapytania były przy tym mało powtarzalne: tylko 4 z 80 par pytanie--poziom dały ten sam SQL we wszystkich trzech próbach.
 
 \subsection{Część 2: niejasne określenia}
 
@@ -140,6 +141,8 @@ Dopisek & Przyjęta wartość \\
 Tabela~\ref{tab:pb2-okresl} pokazuje pytania o apteki przy Dworcu Centralnym, w których zamiast \enquote{w pobliżu} użyliśmy innego określenia.
 
 Inne określenia dały od 300~m (\enquote{bardzo blisko}) do 800~m (\enquote{w zasięgu krótkiego spaceru}), a \enquote{najbliższe} oznaczało zawsze 10 aptek.
+
+\newpage
 
 {\small
 \begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}X l}
