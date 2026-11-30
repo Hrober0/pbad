@@ -315,7 +315,7 @@ Plik: `zrodla/teksty/bhandari2023geospatially.txt` (arXiv v1).
 
 Przeczytane **tylko streszczenie** (ACM, brak otwartej wersji).
 
-**Co cytujemy:** *„LLMs lack the ability to adapt the meaning of the words 'near' and 'far' to the appropriate scale”*, gdy dostają punkty odniesienia.
+**Co cytujemy:** *„LLMs lack the ability to adapt the meaning of the words 'near' and 'far' to the appropriate scale when provided contextual reference points”* (streszczenie, sprawdzone ponownie 30.11.2026 przez OpenAlex). Nie wiemy, które modele badali ani jak bardzo się mylą: tego nie ma w streszczeniu.
 
 **Do Dyskusji:** nasz wynik częściowo temu przeczy. „Duży park” skaluje się z miastem, a promień zależy od rodzaju obiektu. Częściowo potwierdza: 1000 m wszędzie poza centrum Warszawy, także na wsi, i 1 ha dla „małego parku” w każdym mieście.
 
@@ -350,6 +350,8 @@ Plik: `zrodla/teksty/montello2003downtown.txt`.
 
 - 36 przechodniów w Santa Barbara: s. 193.
 - Rysowanie obszaru „downtown” i jego środka: s. 194.
+- Podstawy wyznaczania centrum (sprawdzone 30.11.2026 w PDF): *„The presence of commercial enterprises was a common reason”*; kilka osób: miejsce, gdzie chodzą (zapewne turyści) ludzie; jedna osoba: ratusz i sąd. 13 z 36 osób narysowało co najmniej jeden obszar wklęsły.
+- Brak symetrii: *„participants' concepts of downtown were graded […] but not symmetric around the core”*.
 
 **Do Dyskusji (bardzo dobre porównanie z „w centrum”, PB2 §5):**
 
@@ -362,7 +364,7 @@ Plik: `zrodla/teksty/montello2003downtown.txt`.
 
 Przeczytane **tylko streszczenie**.
 
-**Co cytujemy:** odległość dla „near” zależy od wielkości opisywanych obiektów. Badanie dotyczyło przedmiotów, a nie mapy.
+**Co cytujemy:** odległość dla „near” zależy od wielkości opisywanych obiektów. Badanie dotyczyło przedmiotów, a nie mapy. Streszczenie (sprawdzone 30.11.2026 przez OpenAlex): *„estimates of distance associated with both classes of terms were systematically influenced by the size of the objects”*. Kierunku (większy obiekt → większa odległość) streszczenie nie podaje, więc piszemy tylko „zależy”.
 
 **Do Dyskusji:** u ludzi wielkość obiektu zmienia „w pobliżu”. To najsilniejszy czynnik także u modelu: kiosk 300 m, lotnisko 1000 m, apteka 500 m, szpital 2000 m (PB2 §3).
 
