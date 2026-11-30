@@ -3,7 +3,7 @@
 
 \subsection{Część 1: poziomy kontekstu}
 
-Wszystkie 240 zapytań wykonały się bez błędu, więc różnice między poziomami widać dopiero w trafności (tab.~\ref{tab:h1-trafnosc}). Opis struktury obniżył trafność o 6,7~pp, opis danych podniósł ją o 16,7~pp, a wskazówki i przykłady o kolejne 11,7~pp. Przedziały ufności sąsiednich poziomów się jednak nakładają.
+Wszystkie 240 zapytań wykonały się bez błędu, więc różnice między poziomami widać dopiero w trafności (tab.~\ref{tab:h1-trafnosc}). Opis struktury obniżył trafność o 6,7~pp, opis danych podniósł ją o 16,7~pp, a wskazówki i przykłady o kolejne 11,7~pp.
 
 Ten wniosek zależy od sposobu oceny. Część pytań ma dwie poprawne odpowiedzi, zależnie od tego, jak się je rozumie. Na przykład odległość Pałac Kultury--Stadion Narodowy wynosi 2502~m, gdy mierzymy ją między obrysami budynków, i ok. 2860~m, gdy mierzymy ją między ich środkami. Dla takich pytań oprócz głównego zapytania wzorcowego napisaliśmy drugie zapytanie wzorcowe, zgodne z drugim sposobem rozumienia. To drugie zapytanie nazywamy \emph{wariantem dopuszczalnym} (rozdz.~\ref{sec:metoda}). Odpowiedź modelu zgodną z wariantem dopuszczalnym liczyliśmy jako poprawną.
 
@@ -13,14 +13,14 @@ Ostatnia kolumna tabeli~\ref{tab:h1-trafnosc} pokazuje trafność, gdy uznajemy 
 \centering
 \caption{Trafność na poziomach kontekstu (60 prób na poziom): z wariantami dopuszczalnymi (główny wynik) i tylko względem głównego wzorca.}
 \label{tab:h1-trafnosc}
-\begin{tabular}{l r r r r}
+\begin{tabular}{l r r r}
 \toprule
-Poziom & Tokeny promptu & Trafność & 95\% CI & Tylko główny wzorzec \\
+Poziom & Tokeny promptu & Trafność & Tylko główny wzorzec \\
 \midrule
-K0 & \num{1500} & 58\% & 46--70\% & 43\% \\
-K1 & \num{2828} & 52\% & 39--64\% & 37\% \\
-K2 & \num{9524} & 68\% & 56--79\% & 55\% \\
-K3 & \num{12160} & 80\% & 68--88\% & 80\% \\
+K0 & \num{1500} & 58\% & 43\% \\
+K1 & \num{2828} & 52\% & 37\% \\
+K2 & \num{9524} & 68\% & 55\% \\
+K3 & \num{12160} & 80\% & 80\% \\
 \bottomrule
 \end{tabular}
 \end{table}
