@@ -42,8 +42,9 @@
 \lstset{basicstyle=\ttfamily\small, breaklines=true, columns=fullflexible}
 
 % --- Bibliografia ---
-% Styl autor-rok: \textcite -> "Gao i in. (2024)", \parencite -> "(Gao i in., 2024)".
-\usepackage[backend=biber, style=authoryear, maxcitenames=2, maxbibnames=6, uniquelist=false, uniquename=false]{biblatex}
+% Styl numeryczny, numery w kolejności pierwszego cytowania:
+% \textcite -> "Gao i in. [5]", \parencite -> "[5]".
+\usepackage[backend=biber, style=numeric, sorting=none, maxcitenames=2, maxbibnames=6]{biblatex}
 \addbibresource{bibliografia.bib}
 
 % --- Linki (na końcu) ---

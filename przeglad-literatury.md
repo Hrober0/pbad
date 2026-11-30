@@ -1,5 +1,11 @@
 # Przegląd literatury - LLM jako interfejs do danych przestrzennych
 
+> **⚠️ PLIK NIEAKTUALNY: nie opierać się na nim przy pisaniu artykułu.**
+>
+> To wczesny przegląd z października 2026, napisany przed eksperymentami. Część tez nie zgadza się ze źródłami albo nie da się jej sprawdzić, np. Monkuu: „więcej informacji o schemacie nie zawsze daje lepsze wyniki”, GS-SQL: „prostsze funkcje są łatwiejsze”, AmbiQT: „kilka interpretacji” (w źródle dokładnie dwie). Brakuje też źródeł dodanych później (AMBROSIA, PRACTIQ, prace o tym, jak ludzie rozumieją „w pobliżu”, i in.).
+>
+> Aktualne informacje o źródłach (co cytujemy, gdzie to jest w źródle, link): [artykul/zrodla.md](artykul/zrodla.md) i [artykul/weryfikacja-cytowan.md](artykul/weryfikacja-cytowan.md). Dane bibliograficzne: [artykul/bibliografia.bib](artykul/bibliografia.bib).
+
 ## 1. GeoSQL-Eval: First Evaluation of LLMs on PostGIS-Based NL2GeoSQL Queries (2026)
 
 **Link:** https://www.sciencedirect.com/science/article/pii/S0957417426010353
